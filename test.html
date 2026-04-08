@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <title>Test</title>
+  <script src="./vendor/react.umd.min.js"></script>
+  <script src="./vendor/react-dom.umd.min.js"></script>
+  <script src="./vendor/babel.umd.min.js"></script>
+  <script src="./vendor/prop-types.min.js"></script>
+  <script src="./vendor/Recharts.umd.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    document.getElementById("root").innerHTML = 
+      "<h1>Script Loading Test</h1>" +
+      "<p>React: " + (typeof window.React) + "</p>" +
+      "<p>ReactDOM: " + (typeof window.ReactDOM) + "</p>" +
+      "<p>Babel: " + (typeof window.Babel) + "</p>" +
+      "<p>PropTypes: " + (typeof window.PropTypes) + "</p>" +
+      "<p>Recharts: " + (typeof window.Recharts) + "</p>";
+  </script>
+</body>
+</html>

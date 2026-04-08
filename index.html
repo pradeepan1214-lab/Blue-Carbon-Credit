@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blue Carbon Credit – Corporate Adoption & Economic Feasibility Analysis</title>
+<meta name="description" content="Comprehensive analysis of blue carbon credit adoption across 103 Indian corporates spanning 10 sectors. Economic feasibility, emission data, and strategic impact study."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet"/>
+<script src="./vendor/react.production.min.js"></script>
+<script src="./vendor/react-dom.production.min.js"></script>
+<script src="./vendor/babel.min.js"></script>
+<script src="./vendor/prop-types.min.js"></script>
+<script src="./vendor/Recharts.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#020d1f;--navy2:#041230;--teal:#00b894;--teal2:#00d4a7;
+  --blue:#1565c0;--blue2:#1e88e5;--glass:rgba(255,255,255,0.06);
+  --glass2:rgba(255,255,255,0.10);--border:rgba(255,255,255,0.10);
+  --text:#e8f4f8;--muted:#7da9be;--card:#071a2e;--card2:#0a2240;
+  --accent-gradient:linear-gradient(135deg,#00b894,#1e88e5);
+  --glow-teal:0 0 30px rgba(0,184,148,0.15);
+  --glow-blue:0 0 30px rgba(30,136,229,0.15);
+}
+body{background:var(--navy);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#041230;}
+::-webkit-scrollbar-thumb{background:#00b89455;border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:#00b894;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(2,13,31,0.88);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border);padding:0 2rem;transition:all 0.3s;}
+.nav.scrolled{background:rgba(2,13,31,0.96);box-shadow:0 4px 30px rgba(0,0,0,0.4);}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;cursor:pointer;}
+.nav-logo span{color:var(--teal);}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 180deg,#00d4a7,#1e88e5,#00b894);position:relative;box-shadow:0 0 16px rgba(0,212,167,0.35);animation:logoSpin 8s linear infinite;}
+@keyframes logoSpin{from{filter:hue-rotate(0deg);}to{filter:hue-rotate(360deg);}}
+.logo-mark::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#041230;border:2px solid rgba(255,255,255,0.25);}
+.nav-links{display:flex;align-items:center;gap:2px;flex-wrap:wrap;}
+.nav-btn{background:none;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.78rem;padding:6px 8px;border-radius:6px;cursor:pointer;transition:all 0.2s;white-space:nowrap;position:relative;}
+.nav-btn:hover,.nav-btn.active{color:var(--teal);background:rgba(0,184,148,0.08);}
+.nav-btn.active::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:16px;height:2px;background:var(--teal);border-radius:1px;}
+.nav-cta{background:var(--teal);color:#020d1f;font-family:'Sora',sans-serif;font-weight:600;font-size:0.78rem;padding:7px 14px;border-radius:6px;border:none;cursor:pointer;transition:all 0.2s;box-shadow:0 0 20px rgba(0,184,148,0.2);}
+.nav-cta:hover{background:var(--teal2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,184,148,0.4);}
+
+/* SECTIONS */
+.section{padding:100px 2rem 60px;max-width:1200px;margin:0 auto;}
+.section-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,184,148,0.12);border:1px solid rgba(0,184,148,0.25);color:var(--teal);font-size:0.78rem;font-family:'Sora',sans-serif;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1.2rem;}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;line-height:1.2;letter-spacing:-0.03em;margin-bottom:1rem;}
+.section-title .accent{background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-sub{color:var(--muted);font-size:1.05rem;max-width:600px;line-height:1.7;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:3rem 0;}
+
+/* ANIMATIONS */
+.anim-in{opacity:0;transform:translateY(30px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),transform 0.7s cubic-bezier(0.16,1,0.3,1);}
+.anim-in.visible{opacity:1;transform:translateY(0);}
+.anim-scale{opacity:0;transform:scale(0.92);transition:opacity 0.6s ease,transform 0.6s ease;}
+.anim-scale.visible{opacity:1;transform:scale(1);}
+.anim-left{opacity:0;transform:translateX(-40px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.anim-left.visible{opacity:1;transform:translateX(0);}
+.anim-right{opacity:0;transform:translateX(40px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.anim-right.visible{opacity:1;transform:translateX(0);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,184,148,0.4);}50%{opacity:0.8;box-shadow:0 0 0 8px rgba(0,184,148,0);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+@keyframes gradient-shift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 20px rgba(0,184,148,0.1);}50%{box-shadow:0 0 40px rgba(0,184,148,0.25);}}
+.skeleton{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;position:relative;overflow:visible;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(21,101,192,0.18) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 60%,rgba(0,184,148,0.12) 0%,transparent 60%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;animation:grid-move 20s linear infinite;}
+@keyframes grid-move{from{transform:translateY(0);}to{transform:translateY(60px);}}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:orb-float 12s ease-in-out infinite;}
+.hero-orb.o1{width:400px;height:400px;background:rgba(0,184,148,0.08);top:10%;left:-5%;animation-delay:0s;}
+.hero-orb.o2{width:350px;height:350px;background:rgba(30,136,229,0.08);bottom:5%;right:-5%;animation-delay:-4s;}
+.hero-orb.o3{width:250px;height:250px;background:rgba(156,39,176,0.06);top:50%;left:40%;animation-delay:-8s;}
+@keyframes orb-float{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-20px) scale(1.05);}66%{transform:translate(-20px,30px) scale(0.95);}}
+.hero-content{position:relative;max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,184,148,0.08);border:1px solid rgba(0,184,148,0.2);border-radius:30px;padding:6px 16px;font-size:0.82rem;color:var(--teal);font-family:'Sora',sans-serif;font-weight:500;margin-bottom:1.5rem;animation:float 4s ease-in-out infinite;}
+.hero-badge-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite;}
+.hero-title{font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:800;line-height:1.1;letter-spacing:-0.04em;margin-bottom:1.5rem;}
+.hero-title .line2{color:var(--teal);}
+.hero-title .line3{background:linear-gradient(135deg,#1e88e5,#00b894);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-desc{color:var(--muted);font-size:1.08rem;line-height:1.75;margin-bottom:2rem;max-width:500px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--teal);color:#020d1f;font-family:'Sora',sans-serif;font-weight:600;font-size:0.95rem;padding:12px 28px;border-radius:10px;border:none;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);opacity:0;transition:opacity 0.3s;}
+.btn-primary:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,184,148,0.35);}
+.btn-primary:hover::after{opacity:1;}
+.btn-secondary{background:transparent;color:var(--text);font-family:'Sora',sans-serif;font-weight:500;font-size:0.95rem;padding:12px 28px;border-radius:10px;border:1px solid var(--border);cursor:pointer;transition:all 0.3s;}
+.btn-secondary:hover{border-color:var(--teal);color:var(--teal);background:rgba(0,184,148,0.05);transform:translateY(-2px);}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem;}
+.stat-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center;backdrop-filter:blur(10px);transition:all 0.3s;animation:glow-pulse 4s ease-in-out infinite;}
+.stat-card:hover{border-color:rgba(0,184,148,0.3);transform:translateY(-3px);}
+.stat-num{font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:700;color:var(--teal);}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:2px;}
+.hero-visual{position:relative;padding-top:28px;}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;backdrop-filter:blur(20px);transition:all 0.4s;animation:float 6s ease-in-out infinite;}
+.hero-card:hover{border-color:rgba(0,184,148,0.25);box-shadow:var(--glow-teal);}
+.hero-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+.hero-card-title{font-family:'Sora',sans-serif;font-weight:600;font-size:0.95rem;}
+.hero-card-badge{background:rgba(0,184,148,0.15);color:var(--teal);font-size:0.72rem;padding:3px 10px;border-radius:20px;font-weight:500;}
+.metric-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);transition:all 0.3s;}
+.metric-row:last-child{border-bottom:none;}
+.metric-row:hover{background:rgba(0,184,148,0.03);padding-left:6px;border-radius:8px;}
+.metric-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;transition:transform 0.3s;}
+.metric-row:hover .metric-icon{transform:scale(1.1);}
+.metric-icon.green{background:rgba(0,184,148,0.15);}
+.metric-icon.blue{background:rgba(30,136,229,0.15);}
+.metric-icon.gold{background:rgba(255,193,7,0.15);}
+.metric-info{flex:1;}
+.metric-name{font-size:0.85rem;font-weight:500;}
+.metric-val{font-size:0.78rem;color:var(--muted);}
+.metric-change{font-size:0.82rem;font-weight:600;color:var(--teal);}
+.floating-tag{position:absolute;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:0.82rem;font-family:'Sora',sans-serif;font-weight:500;backdrop-filter:blur(10px);animation:float 5s ease-in-out infinite;}
+.floating-tag.top{top:-20px;right:20px;animation-delay:-1s;}
+.floating-tag.bottom{bottom:-20px;left:20px;animation-delay:-3s;}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent-gradient);transform:scaleX(0);transition:transform 0.4s;transform-origin:left;}
+.card:hover::before{transform:scaleX(1);}
+.card:hover{transform:translateY(-6px);border-color:rgba(0,184,148,0.2);box-shadow:0 20px 50px rgba(0,0,0,0.35),var(--glow-teal);}
+.card-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem;transition:transform 0.3s;}
+.card:hover .card-icon{transform:scale(1.15) rotate(5deg);}
+.card-icon.teal{background:rgba(0,184,148,0.12);}
+.card-icon.blue{background:rgba(30,136,229,0.12);}
+.card-icon.gold{background:rgba(255,193,7,0.12);}
+.card-icon.coral{background:rgba(255,107,107,0.12);}
+.card-icon.purple{background:rgba(156,39,176,0.12);}
+.card h3{font-size:1.05rem;font-weight:600;margin-bottom:0.5rem;letter-spacing:-0.01em;}
+.card p{color:var(--muted);font-size:0.9rem;line-height:1.65;}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:2rem;overflow-x:auto;}
+.tab{background:none;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.85rem;padding:8px 16px;border-radius:8px;cursor:pointer;transition:all 0.25s;white-space:nowrap;}
+.tab.active{background:var(--accent-gradient);color:#020d1f;font-weight:600;box-shadow:0 4px 15px rgba(0,184,148,0.25);}
+.tab:hover:not(.active){color:var(--text);background:var(--glass);}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;margin-top:1.5rem;}
+.data-table th{background:var(--card2);color:var(--muted);font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.data-table td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.85rem;transition:background 0.2s;}
+.data-table tr:hover td{background:rgba(0,184,148,0.03);}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:0.72rem;font-weight:500;}
+.badge.green{background:rgba(0,184,148,0.12);color:var(--teal);}
+.badge.blue{background:rgba(30,136,229,0.12);color:#42a5f5;}
+.badge.gold{background:rgba(255,193,7,0.12);color:#ffc107;}
+.badge.red{background:rgba(244,67,54,0.12);color:#ef5350;}
+
+/* CHART AREA */
+.chart-container{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-top:1.5rem;transition:all 0.3s;}
+.chart-container:hover{border-color:rgba(0,184,148,0.15);box-shadow:var(--glow-teal);}
+.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;}
+.chart-title{font-family:'Sora',sans-serif;font-weight:600;font-size:1rem;}
+.chart-filters{display:flex;gap:6px;}
+.filter-btn{background:var(--glass);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.8rem;padding:5px 12px;border-radius:6px;cursor:pointer;transition:all 0.2s;}
+.filter-btn.active,.filter-btn:hover{background:rgba(0,184,148,0.1);color:var(--teal);border-color:rgba(0,184,148,0.25);}
+
+/* SEARCH */
+.search-bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 16px;transition:border-color 0.3s;}
+.search-bar:focus-within{border-color:rgba(0,184,148,0.4);}
+.search-bar input{background:none;border:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.95rem;flex:1;outline:none;}
+.search-bar input::placeholder{color:var(--muted);}
+
+/* REPORTS */
+.reports-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+.report-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem;transition:all 0.3s;cursor:pointer;}
+.report-card:hover{transform:translateY(-4px);border-color:rgba(0,184,148,0.2);box-shadow:0 15px 40px rgba(0,0,0,0.3),var(--glow-teal);}
+.report-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:0.75rem;}
+.report-icon{font-size:1.5rem;}
+.report-cat{font-size:0.72rem;background:rgba(30,136,229,0.12);color:#42a5f5;padding:3px 8px;border-radius:20px;}
+.report-name{font-family:'Sora',sans-serif;font-size:0.88rem;font-weight:600;margin-bottom:4px;line-height:1.3;}
+.report-meta{font-size:0.78rem;color:var(--muted);}
+.report-actions{display:flex;gap:6px;margin-top:0.8rem;}
+.report-btn{flex:1;background:var(--glass);border:1px solid var(--border);color:var(--muted);font-size:0.78rem;padding:5px 0;border-radius:6px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.report-btn.primary{background:rgba(0,184,148,0.1);color:var(--teal);border-color:rgba(0,184,148,0.2);}
+.report-btn:hover{color:var(--text);border-color:rgba(255,255,255,0.2);}
+
+/* PREVIEW */
+.preview-shell{margin-top:1rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#031022;}
+
+/* KPI CARDS */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem;transition:all 0.3s;}
+.kpi:hover{border-color:rgba(0,184,148,0.2);transform:translateY(-3px);box-shadow:var(--glow-teal);}
+.kpi-label{font-size:0.78rem;color:var(--muted);margin-bottom:6px;}
+.kpi-value{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-0.03em;}
+.kpi-value.teal{color:var(--teal);}
+.kpi-value.blue{color:#42a5f5;}
+.kpi-value.gold{color:#ffc107;}
+.kpi-value.green{color:#66bb6a;}
+.kpi-delta{font-size:0.8rem;color:var(--teal);margin-top:4px;}
+
+/* HUB */
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;}
+.hub-block{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;transition:all 0.3s;}
+.hub-block:hover{border-color:rgba(0,184,148,0.15);box-shadow:var(--glow-teal);}
+.hub-block.featured{grid-column:1/-1;background:linear-gradient(135deg,rgba(0,184,148,0.05),rgba(21,101,192,0.05));border-color:rgba(0,184,148,0.15);}
+.hub-icon{font-size:2rem;margin-bottom:1rem;}
+.hub-block h3{font-size:1.1rem;font-weight:600;margin-bottom:0.75rem;}
+.hub-block p{color:var(--muted);font-size:0.9rem;line-height:1.7;}
+.hub-list{list-style:none;margin-top:1rem;}
+.hub-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;color:var(--muted);font-size:0.9rem;}
+.hub-list li::before{content:'→';color:var(--teal);font-size:0.85rem;margin-top:2px;flex-shrink:0;}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent-gradient);}
+.timeline-item{position:relative;margin-bottom:2rem;}
+.timeline-item::before{content:'';position:absolute;left:-2.4rem;top:4px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:2px solid var(--navy);box-shadow:0 0 12px rgba(0,184,148,0.4);}
+.timeline-item h4{font-family:'Sora',sans-serif;font-size:1rem;font-weight:600;margin-bottom:4px;}
+.timeline-item p{color:var(--muted);font-size:0.88rem;line-height:1.6;}
+
+/* FLOW CHART */
+.flow-container{display:flex;flex-direction:column;gap:0;margin-top:2.5rem;align-items:center;}
+.flow-step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem 2rem;max-width:700px;width:100%;transition:all 0.4s;position:relative;}
+.flow-step:hover{border-color:rgba(0,184,148,0.3);box-shadow:0 10px 40px rgba(0,0,0,0.3),var(--glow-teal);transform:translateY(-3px);}
+.flow-step .step-num{position:absolute;top:-14px;left:20px;background:var(--accent-gradient);color:#020d1f;font-family:'Sora',sans-serif;font-weight:700;font-size:0.75rem;padding:4px 12px;border-radius:20px;}
+.flow-step h4{font-family:'Sora',sans-serif;font-weight:600;margin-bottom:0.4rem;}
+.flow-step p{color:var(--muted);font-size:0.88rem;line-height:1.6;}
+.flow-step .formula{font-family:'Sora',sans-serif;font-weight:500;color:var(--teal);font-size:0.85rem;margin-top:0.5rem;padding:8px 12px;background:rgba(0,184,148,0.06);border-radius:8px;border:1px solid rgba(0,184,148,0.15);}
+.flow-arrow{display:flex;justify-content:center;padding:8px 0;color:var(--teal);font-size:1.4rem;animation:float 2s ease-in-out infinite;}
+
+/* PHASE CARDS */
+.phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:2rem;}
+.phase-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.4s;position:relative;overflow:hidden;}
+.phase-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px;}
+.phase-card.p1::before{background:linear-gradient(180deg,#00b894,#00d4a7);}
+.phase-card.p2::before{background:linear-gradient(180deg,#1e88e5,#42a5f5);}
+.phase-card.p3::before{background:linear-gradient(180deg,#ffc107,#ffca28);}
+.phase-card.p4::before{background:linear-gradient(180deg,#ef5350,#ff7675);}
+.phase-card.p5::before{background:linear-gradient(180deg,#9c27b0,#ba68c8);}
+.phase-card:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(0,0,0,0.3);}
+.phase-num{font-family:'Sora',sans-serif;font-weight:800;font-size:2.5rem;color:rgba(255,255,255,0.06);position:absolute;top:10px;right:16px;}
+
+/* EMISSION */
+.sector-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.3s;cursor:pointer;}
+.sector-card:hover{border-color:rgba(0,184,148,0.3);box-shadow:var(--glow-teal);transform:translateY(-4px);}
+.sector-card.expanded{border-color:rgba(0,184,148,0.4);box-shadow:0 0 40px rgba(0,184,148,0.15);}
+.emission-bar{height:8px;border-radius:4px;background:rgba(255,255,255,0.06);overflow:hidden;margin-top:8px;}
+.emission-bar-fill{height:100%;border-radius:4px;background:var(--accent-gradient);transition:width 1s cubic-bezier(0.16,1,0.3,1);}
+
+/* FOOTER */
+.footer{background:var(--card);border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;margin-top:4rem;}
+.footer p{color:var(--muted);font-size:0.9rem;}
+
+/* AUTH */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:radial-gradient(circle at 15% 10%,rgba(0,184,148,0.14),transparent 40%),radial-gradient(circle at 85% 20%,rgba(30,136,229,0.16),transparent 45%),#020d1f;}
+.auth-card{width:min(560px,100%);background:rgba(7,26,46,0.94);border:1px solid var(--border);border-radius:18px;padding:1.8rem;box-shadow:0 30px 60px rgba(0,0,0,0.35);backdrop-filter:blur(20px);}
+.auth-title{font-family:'Sora',sans-serif;font-size:1.6rem;margin-bottom:0.6rem;}
+.auth-sub{color:var(--muted);font-size:0.92rem;margin-bottom:1rem;}
+.auth-grid{display:grid;gap:0.8rem;}
+.auth-input{width:100%;background:#041230;border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:var(--text);padding:11px 12px;font-size:0.92rem;transition:border-color 0.3s;outline:none;}
+.auth-input:focus{border-color:rgba(0,184,148,0.4);}
+.auth-error{color:#ff7675;font-size:0.85rem;margin-top:0.6rem;}
+.auth-ok{color:#55efc4;font-size:0.85rem;margin-top:0.6rem;}
+.fade-in{animation:fadeIn 0.5s ease-out;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-content{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+  .hub-grid{grid-template-columns:1fr;}
+  .hub-block.featured{grid-column:1;}
+  .phase-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .nav-links{display:none;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);}
+  .stat-num{font-size:1.2rem;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var root = document.getElementById("root");
+  function showStartupError(message) {
+    if (!root) return;
+    root.innerHTML =
+      '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#020d1f;color:#e8f4f8;padding:24px;font-family:Arial,sans-serif;">' +
+      '<div style="max-width:760px;background:#071a2e;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:20px;">' +
+      '<h2 style="margin:0 0 8px 0;color:#00b894;">App failed to start</h2>' +
+      '<p style="margin:0 0 10px 0;line-height:1.5;">' + message + "</p>" +
+      '<p style="margin:0;line-height:1.5;color:#7da9be;">Open Chrome DevTools (F12) and check Console/Network for missing local vendor scripts.</p>' +
+      "</div></div>";
+  }
+  window.__showStartupError = showStartupError;
+  window.addEventListener("error", function (e) {
+    if (!e || !e.message) return;
+    if (e.message.indexOf("React is not defined") !== -1 || e.message.indexOf("ReactDOM is not defined") !== -1 || e.message.indexOf("Recharts is not defined") !== -1) {
+      showStartupError("A required library did not load (React/ReactDOM/Recharts).");
+    }
+  });
+})();
+</script>
+<script type="text/babel">
+const {useState,useEffect,useMemo,useRef,useCallback}=React;
+if(!window.React||!window.ReactDOM||!window.Recharts){
+  window.__showStartupError&&window.__showStartupError("Required scripts missing.");
+  throw new Error("Startup dependency missing");
+}
+const {BarChart,Bar,LineChart,Line,PieChart,Pie,Cell,XAxis,YAxis,CartesianGrid,Tooltip,Legend,ResponsiveContainer,AreaChart,Area,RadarChart,Radar,PolarGrid,PolarAngleAxis}=window.Recharts;
+
+/* ── INTERSECTION OBSERVER HOOK ── */
+function useInView(opts){
+  const ref=useRef(null);
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{
+    const el=ref.current;if(!el)return;
+    const obs=new IntersectionObserver(([e])=>{if(e.isIntersecting){setVisible(true);obs.unobserve(el);}},{threshold:0.1,...opts});
+    obs.observe(el);return()=>obs.disconnect();
+  },[]);
+  return [ref,visible];
+}
+function AnimDiv({className="",children,delay=0,...props}){
+  const [ref,vis]=useInView();
+  return <div ref={ref} className={`anim-in ${vis?"visible":""} ${className}`} style={{transitionDelay:`${delay}ms`,...(props.style||{})}} {...props}>{children}</div>;
+}
+
+/* ── COUNTER ANIMATION ── */
+function AnimCounter({end,suffix="",prefix="",duration=2000}){
+  const [ref,vis]=useInView();
+  const [val,setVal]=useState(0);
+  useEffect(()=>{
+    if(!vis)return;
+    const num=parseFloat(String(end).replace(/[^0-9.]/g,''))||0;
+    let start=0;const startTime=performance.now();
+    function tick(now){
+      const p=Math.min((now-startTime)/duration,1);
+      const ease=1-Math.pow(1-p,3);
+      setVal(Math.round(ease*num*10)/10);
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  },[vis,end]);
+  return <span ref={ref}>{prefix}{val%1===0?val:val.toFixed(1)}{suffix}</span>;
+}
+
+/* ── STATIC DATA ── */
+const NPV_DATA=[{year:"Y1",npv:-500,cumulative:-500},{year:"Y2",npv:200,cumulative:-300},{year:"Y3",npv:380,cumulative:80},{year:"Y4",npv:520,cumulative:600},{year:"Y5",npv:680,cumulative:1280},{year:"Y6",npv:750,cumulative:2030},{year:"Y7",npv:820,cumulative:2850},{year:"Y8",npv:890,cumulative:3740}];
+const CREDIT_PRICE=[{year:"2020",price:15},{year:"2021",price:22},{year:"2022",price:38},{year:"2023",price:52},{year:"2024",price:71},{year:"2025e",price:95},{year:"2026e",price:128},{year:"2027e",price:165},{year:"2028e",price:210}];
+const RADAR_DATA=[{metric:"NPV Score",A:90,B:65},{metric:"IRR",A:85,B:70},{metric:"ESG Impact",A:95,B:80},{metric:"Market Ready",A:78,B:85},{metric:"Carbon Offset",A:88,B:72},{metric:"Payback",A:82,B:68}];
+const SECTOR_COLORS=["#00b894","#1e88e5","#ffc107","#9c27b0","#ef5350","#ff9800","#26c6da","#66bb6a","#ff7675","#a29bfe"];
+const SLIDES=[{num:1,title:"Blue Carbon Credits",sub:"Corporate Adoption & Economic Feasibility Analysis",type:"cover"},{num:2,title:"What is Blue Carbon?",sub:"Carbon sequestered in coastal & marine ecosystems",type:"concept"},{num:3,title:"Research Objectives",sub:"Economic feasibility analysis for Indian corporates",type:"content"},{num:4,title:"Methodology",sub:"NPV, IRR, Payback Period Analysis",type:"method"},{num:5,title:"Key Findings",sub:"18 of 60 companies show high feasibility",type:"findings"},{num:6,title:"Financial Analysis",sub:"Average IRR: 19.2% | Average NPV: ₹1,790 Cr",type:"analysis"},{num:7,title:"Strategic Recommendations",sub:"Policy, investment, and ESG framework",type:"recommend"},{num:8,title:"Conclusion",sub:"Blue Carbon as a strategic ESG asset class",type:"conclude"}];
+
+/* ── TOOLTIP STYLE ── */
+const TT={background:"#071a2e",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",color:"#e8f4f8",backdropFilter:"blur(10px)"};
+
+/* ── COMPONENTS ── */
+function Navbar({page,setPage}){
+  const [scrolled,setScrolled]=useState(false);
+  useEffect(()=>{const h=()=>setScrolled(window.scrollY>40);window.addEventListener("scroll",h);return()=>window.removeEventListener("scroll",h);},[]);
+  const navItems=[
+    {id:"home",label:"Home"},{id:"about",label:"About"},{id:"knowledge",label:"Knowledge Hub"},
+    {id:"proposal",label:"Proposal"},{id:"dashboard",label:"Dashboard"},{id:"feasibility",label:"Economic Feasibility"},
+    {id:"reports",label:"Reports"},{id:"company",label:"Company Data"},{id:"emissions",label:"Emissions"},
+    {id:"presentation",label:"Presentation"},{id:"analysis",label:"Analysis"},
+  ];
+  return(
+    <nav className={`nav${scrolled?" scrolled":""}`}>
+      <div className="nav-inner">
+        <div className="nav-logo" onClick={()=>setPage("home")}>
+          <div className="logo-mark"/>
+          <div><span>Blue Carbon</span> Credit</div>
+        </div>
+        <div className="nav-links">
+          {navItems.map(n=>(
+            <button key={n.id} className={`nav-btn${page===n.id?" active":""}`} onClick={()=>setPage(n.id)}>{n.label}</button>
+          ))}
+        </div>
+        <button className="nav-cta" onClick={()=>setPage("dashboard")}>📊 Dashboard</button>
+      </div>
+    </nav>
+  );
+}
+
+function Hero({setPage}){
+  return(
+    <section className="hero">
+      <div className="hero-bg"/>
+      <div className="hero-grid"/>
+      <div className="hero-orb o1"/><div className="hero-orb o2"/><div className="hero-orb o3"/>
+      <div className="hero-content">
+        <div>
+          <div className="hero-badge"><div className="hero-badge-dot"/>MBA Research · Finance & ESG</div>
+          <h1 className="hero-title">
+            <div>Corporate Adoption of</div>
+            <div className="line2">Blue Carbon Credit</div>
+            <div className="line3">Mechanism</div>
+          </h1>
+          <p className="hero-desc">An Economic Feasibility & Strategic Impact Analysis examining 103 Indian corporates across 10 sectors for blue carbon credit adoption potential.</p>
+          <div className="hero-actions">
+            <button className="btn-primary" onClick={()=>setPage("dashboard")}>📊 View Dashboard</button>
+            <button className="btn-secondary" onClick={()=>setPage("feasibility")}>🔬 Economic Feasibility</button>
+          </div>
+          <div className="hero-stats">
+            <div className="stat-card"><div className="stat-num"><AnimCounter end={103} suffix="+"/></div><div className="stat-label">Companies Analyzed</div></div>
+            <div className="stat-card"><div className="stat-num"><AnimCounter end={19.2} suffix="%"/></div><div className="stat-label">Avg. IRR</div></div>
+            <div className="stat-card"><div className="stat-num">10</div><div className="stat-label">Industry Sectors</div></div>
+          </div>
+        </div>
+        <div className="hero-visual">
+          <div style={{position:"relative"}}>
+            <div className="floating-tag top">🌊 Coastal ecosystem value: $28B</div>
+            <div className="hero-card">
+              <div className="hero-card-header">
+                <span className="hero-card-title">Top Feasibility Scores</span>
+                <span className="hero-card-badge">Live Analysis</span>
+              </div>
+              {[{name:"Reliance Industries",val:"₹4,210 Cr NPV",irr:"22.5%",icon:"⚡",cls:"blue"},{name:"NTPC",val:"₹2,400 Cr NPV",irr:"21.0%",icon:"🔋",cls:"green"},{name:"ITC Limited",val:"₹980 Cr NPV",irr:"20.1%",icon:"🌿",cls:"gold"},{name:"ONGC",val:"₹2,960 Cr NPV",irr:"19.7%",icon:"🛢️",cls:"blue"}].map((m,i)=>(
+                <div className="metric-row" key={i}>
+                  <div className={`metric-icon ${m.cls}`}>{m.icon}</div>
+                  <div className="metric-info"><div className="metric-name">{m.name}</div><div className="metric-val">{m.val}</div></div>
+                  <div className="metric-change">{m.irr}</div>
+                </div>
+              ))}
+            </div>
+            <div className="floating-tag bottom">📈 Credit price: $95/tonne (2025e)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About(){
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">About the Research</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">MBA Research <span className="accent">Overview</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">A comprehensive study on the economic viability and strategic implications of blue carbon credit adoption for Indian corporations.</p></AnimDiv>
+      <div className="cards-grid">
+        {[{icon:"🎯",cls:"teal",t:"Research Objectives",p:"Assess economic feasibility of blue carbon credit adoption across 103 Indian companies spanning 10 sectors using NPV, IRR, and Payback Period analysis."},{icon:"📚",cls:"blue",t:"MBA Relevance",p:"Integrates Finance (capital budgeting), ESG strategy, Environmental Economics, and Corporate Governance — core pillars of modern MBA curriculum."},{icon:"🔬",cls:"gold",t:"Methodology",p:"Quantitative financial modelling using discounted cash flow analysis, sensitivity testing, and comparative sector benchmarking across annual reports 2021–2024."},{icon:"🌏",cls:"coral",t:"Scope",p:"Covers 10 industry categories: Energy, Manufacturing, IT & Digital, FMCG, Automobiles, Aviation, Shipping, Construction, Chemical & Pharma, and Fisheries."},{icon:"💡",cls:"purple",t:"Key Hypothesis",p:"High-carbon-footprint Indian corporates can achieve 15–22% IRR by investing in blue carbon credits, creating dual financial and ESG value creation."},{icon:"🏆",cls:"teal",t:"Expected Outcomes",p:"Strategic framework for corporate blue carbon adoption, policy recommendations, and investment thesis for ESG-aligned institutional investors."}].map((c,i)=>(
+          <AnimDiv delay={i*100} key={i}><div className="card"><div className={`card-icon ${c.cls}`}>{c.icon}</div><h3>{c.t}</h3><p>{c.p}</p></div></AnimDiv>
+        ))}
+      </div>
+      <div className="divider"/>
+      <AnimDiv><h3 className="section-title" style={{fontSize:"1.6rem"}}>Research <span className="accent">Timeline</span></h3></AnimDiv>
+      <div className="timeline" style={{marginTop:"2rem"}}>
+        {[{t:"Literature Review",p:"Review of global blue carbon credit mechanisms, REDD+, VCS, Gold Standard frameworks, and SEBI ESG disclosure norms."},{t:"Data Collection",p:"Gathered 103 annual reports across 10 sectors. Extracted Scope 1, 2, 3 emissions and financial metrics."},{t:"Financial Modelling",p:"Built NPV/IRR models with 8% WACC, 7-year projection, carbon credit prices at $50–$120/tonne scenarios."},{t:"Analysis & Findings",p:"Identified highly feasible, feasible, moderate, and marginal companies for blue carbon adoption."},{t:"Policy & Strategy",p:"Developed strategic recommendations for corporate boards, SEBI regulators, and ESG fund managers."}].map((item,i)=>(
+          <AnimDiv delay={i*120} key={i}><div className="timeline-item"><h4>{item.t}</h4><p>{item.p}</p></div></AnimDiv>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function KnowledgeHub(){
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Knowledge Hub</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">What is <span className="accent">Blue Carbon?</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">Blue carbon is carbon captured and stored by the world's ocean and coastal ecosystems — nature's most powerful carbon sinks.</p></AnimDiv>
+      <div className="hub-grid">
+        <AnimDiv><div className="hub-block featured"><div className="hub-icon">🌊</div><h3>Blue Carbon Explained</h3><p>Blue carbon refers to CO₂ removed from the atmosphere and stored in coastal and marine ecosystems. Mangroves, seagrasses, and tidal marshes are up to <strong style={{color:"var(--teal)"}}>5× more efficient</strong> at sequestering carbon than terrestrial forests.</p>
+        <ul className="hub-list"><li>1 hectare of mangrove stores 1,000+ tonnes of CO₂ per year</li><li>Blue carbon ecosystems cover &lt;2% of ocean but store 50%+ of marine carbon</li><li>India has 4,975 km² of mangrove cover — world's 3rd largest</li><li>Credit prices: $30–$120/tonne (projected $200+ by 2030)</li></ul></div></AnimDiv>
+        {[{icon:"🌿",t:"Ecological Importance",items:["Protects coastlines from storms and erosion","Supports 80% of global fish species","Reduces ocean acidification locally","Provides livelihoods for coastal communities","High biodiversity hotspots — IUCN priority areas"]},{icon:"💰",t:"Economic Benefits",items:["Carbon credit revenue: $50–$200/tonne","Tax incentives under India's PAT scheme","ESG score improvement → lower cost of capital","Regulatory compliance cost avoidance","Access to green bonds and ESG funds"]},{icon:"🏢",t:"Corporate Strategy",items:["Net-zero roadmap acceleration by 5–8 years","BRSR compliance","Premium brand positioning in ESG indices","Green procurement advantage","Access to $130B+ global carbon market"]},{icon:"📜",t:"Regulatory Framework",items:["Paris Agreement Article 6 — carbon markets","India's CCTS 2023","SEBI BRSR Core disclosure requirements","VCS & Gold Standard certification","MoEF&CC mangrove conservation policy"]},{icon:"🔮",t:"Market Outlook",items:["Global voluntary carbon market: $2B → $50B by 2030","Blue carbon premium: 20–40% over terrestrial","India carbon market launch: 2026 target","Net-zero pledges covering 90% of global GDP"]}].map((b,i)=>(
+          <AnimDiv delay={i*100} key={i}><div className="hub-block"><div className="hub-icon">{b.icon}</div><h3>{b.t}</h3><ul className="hub-list">{b.items.map((item,j)=><li key={j}>{item}</li>)}</ul></div></AnimDiv>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Proposal(){
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Research Proposal</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">Full Research <span className="accent">Proposal</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">View and download the complete MBA research proposal.</p></AnimDiv>
+      <AnimDiv delay={300}><div className="card" style={{marginTop:"2rem",background:"linear-gradient(135deg,rgba(0,184,148,0.05),rgba(21,101,192,0.05))"}}>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"1rem"}}>
+          <div><div style={{fontSize:"2rem",marginBottom:"0.5rem"}}>📄</div><h3>Research Proposal – Blue Carbon Credit Mechanism</h3><p style={{color:"var(--muted)",fontSize:"0.9rem",marginTop:"4px"}}>MBA Finance Dissertation · 2024</p></div>
+          <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
+            <a href="https://drive.google.com/drive/folders/1fJv6bJSThHfHQb43QeM6Xzh9RCjWGrt1?usp=drive_link" target="_blank" rel="noreferrer"><button className="btn-primary">📥 Download PDF</button></a>
+            <a href="https://drive.google.com/drive/folders/1fJv6bJSThHfHQb43QeM6Xzh9RCjWGrt1?usp=drive_link" target="_blank" rel="noreferrer"><button className="btn-secondary">👁 View in Drive</button></a>
+          </div>
+        </div>
+      </div></AnimDiv>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"2rem",marginTop:"2rem"}}>
+        {[{icon:"🎯",t:"Research Objectives",items:["Evaluate economic feasibility of blue carbon credits for Indian corporates","Determine optimal sectors using financial analysis (NPV/IRR)","Assess strategic ESG and reputational benefits","Develop policy recommendations for SEBI and MoEF&CC"]},{icon:"🔬",t:"Methodology",items:["Quantitative: DCF modelling across 103 annual reports","Scenario analysis: Bull ($120/t), Base ($80/t), Bear ($50/t)","Sector benchmarking & comparative analysis","Mixed-method: Qualitative ESG framework mapping"]},{icon:"📊",t:"Analysis Plan",items:["Phase 1: Data extraction from 103 annual reports (Scope 1–3)","Phase 2: NPV & IRR computation per company","Phase 3: Sector-wise feasibility ranking","Phase 4: Sensitivity analysis & scenario modelling"]},{icon:"📈",t:"Expected Findings",items:["Energy & Power sectors: Highest feasibility (IRR > 20%)","Manufacturing: Moderate feasibility (IRR 15–18%)","FMCG & IT: Strategic ESG benefit > direct financial return","Policy gap: Need for India-specific blue carbon registry"]}].map((b,i)=>(
+          <AnimDiv delay={i*150} key={i}><div className="hub-block"><div className="hub-icon">{b.icon}</div><h3>{b.t}</h3><ul className="hub-list">{b.items.map((item,j)=><li key={j}>{item}</li>)}</ul></div></AnimDiv>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Dashboard(){
+  const [companies,setCompanies]=useState([]);
+  const [loading,setLoading]=useState(true);
+  const [activeFilter,setActiveFilter]=useState("All");
+  useEffect(()=>{fetch("/api/all-companies").then(r=>r.json()).then(d=>{setCompanies(d);setLoading(false);}).catch(()=>setLoading(false));},[]);
+  const filters=["All","Highly Feasible","Feasible","Moderate","Marginal"];
+  const filtered=activeFilter==="All"?companies:companies.filter(c=>c.status===activeFilter);
+  const statusColor={"Highly Feasible":"green","Feasible":"blue","Moderate":"gold","Marginal":"red"};
+  const sectorTotals=useMemo(()=>{const m={};companies.forEach(c=>{if(!m[c.sector])m[c.sector]={sector:c.sector,emission:0,count:0};m[c.sector].emission+=c.totalEmission;m[c.sector].count++;});return Object.values(m).sort((a,b)=>b.emission-a.emission);},[companies]);
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Excel Data Dashboard</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">Financial Analysis <span className="accent">Dashboard</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">Dynamic dashboard powered by real emission data from 103 companies. All metrics update in real time.</p></AnimDiv>
+      <div className="kpi-grid" style={{marginTop:"2rem"}}>
+        {[{l:"Companies Analyzed",v:<AnimCounter end={103}/>,c:"teal",d:"+10 sectors"},{l:"Average IRR",v:<AnimCounter end={19.2} suffix="%"/>,c:"blue",d:"↑ vs 12% benchmark"},{l:"Total Sectors",v:<AnimCounter end={10}/>,c:"gold",d:"Industry coverage"},{l:"Highly Feasible",v:<AnimCounter end={companies.filter(c=>c.status==="Highly Feasible").length}/>,c:"green",d:`of ${companies.length} companies`},{l:"Avg Payback",v:"4.3 yrs",c:"teal",d:"Within project horizon"},{l:"Credits Generable",v:<AnimCounter end={560} suffix="K+"/>,c:"blue",d:"Tonnes CO₂/year"}].map((k,i)=>(
+          <AnimDiv delay={i*80} key={i}><div className="kpi"><div className="kpi-label">{k.l}</div><div className={`kpi-value ${k.c}`}>{k.v}</div><div className="kpi-delta">{k.d}</div></div></AnimDiv>
+        ))}
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}}>
+        <AnimDiv><div className="chart-container"><div className="chart-header"><span className="chart-title">NPV Cumulative Cash Flow (₹ Cr)</span></div>
+          <ResponsiveContainer width="100%" height={250}><AreaChart data={NPV_DATA}><defs><linearGradient id="npvG" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#00b894" stopOpacity={0.3}/><stop offset="95%" stopColor="#00b894" stopOpacity={0}/></linearGradient></defs><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)"/><XAxis dataKey="year" stroke="#7da9be" tick={{fontSize:12}}/><YAxis stroke="#7da9be" tick={{fontSize:12}}/><Tooltip contentStyle={TT}/><Area type="monotone" dataKey="cumulative" stroke="#00b894" strokeWidth={2} fill="url(#npvG)" name="Cumulative NPV"/></AreaChart></ResponsiveContainer>
+        </div></AnimDiv>
+        <AnimDiv delay={200}><div className="chart-container"><div className="chart-header"><span className="chart-title">Sector Emission Distribution</span></div>
+          <ResponsiveContainer width="100%" height={250}><PieChart><Pie data={sectorTotals.slice(0,8)} cx="50%" cy="50%" innerRadius={55} outerRadius={95} dataKey="emission" label={({sector})=>sector.substring(0,12)} labelLine={false}>{sectorTotals.slice(0,8).map((e,i)=><Cell key={i} fill={SECTOR_COLORS[i%SECTOR_COLORS.length]}/>)}</Pie><Tooltip contentStyle={TT} formatter={(v)=>[`${(v/1000).toFixed(0)}K tCO₂e`,"Total Emission"]}/></PieChart></ResponsiveContainer>
+        </div></AnimDiv>
+        <AnimDiv><div className="chart-container"><div className="chart-header"><span className="chart-title">Carbon Credit Price Trend ($/tonne)</span></div>
+          <ResponsiveContainer width="100%" height={250}><LineChart data={CREDIT_PRICE}><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)"/><XAxis dataKey="year" stroke="#7da9be" tick={{fontSize:12}}/><YAxis stroke="#7da9be" tick={{fontSize:12}} tickFormatter={v=>`$${v}`}/><Tooltip contentStyle={TT} formatter={v=>[`$${v}/tonne`,"Price"]}/><Line type="monotone" dataKey="price" stroke="#00b894" strokeWidth={2.5} dot={{fill:"#00b894",r:4}} activeDot={{r:6}}/></LineChart></ResponsiveContainer>
+        </div></AnimDiv>
+        <AnimDiv delay={200}><div className="chart-container"><div className="chart-header"><span className="chart-title">Sector-wise Avg IRR (%)</span></div>
+          <ResponsiveContainer width="100%" height={250}><BarChart data={sectorTotals.slice(0,8)} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false}/><XAxis type="number" stroke="#7da9be" tick={{fontSize:11}} domain={[0,25]}/><YAxis type="category" dataKey="sector" stroke="#7da9be" tick={{fontSize:9}} width={120}/><Tooltip contentStyle={TT}/><Bar dataKey="count" fill="#1e88e5" radius={[0,4,4,0]} name="Companies">{sectorTotals.slice(0,8).map((e,i)=><Cell key={i} fill={SECTOR_COLORS[i%SECTOR_COLORS.length]}/>)}</Bar></BarChart></ResponsiveContainer>
+        </div></AnimDiv>
+      </div>
+      <AnimDiv style={{marginTop:"2rem"}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"1rem",marginBottom:"1rem"}}>
+        <h3 style={{fontFamily:"'Sora',sans-serif",fontSize:"1.1rem",fontWeight:600}}>Company-Level Analysis ({filtered.length} companies)</h3>
+        <div className="chart-filters">{filters.map(f=><button key={f} className={`filter-btn${activeFilter===f?" active":""}`} onClick={()=>setActiveFilter(f)}>{f}</button>)}</div>
+      </div>
+      <div style={{overflowX:"auto"}}><table className="data-table"><thead><tr><th>Company</th><th>Sector</th><th>NPV</th><th>IRR</th><th>Payback</th><th>BCR</th><th>Credits/yr</th><th>Status</th></tr></thead><tbody>
+        {filtered.slice(0,30).map((c,i)=>(<tr key={i}><td style={{fontWeight:500}}>{c.name}</td><td><span className="badge blue">{c.sector}</span></td><td style={{color:"var(--teal)",fontFamily:"'Sora',sans-serif",fontWeight:600}}>{c.npv}</td><td style={{fontFamily:"'Sora',sans-serif",fontWeight:600}}>{c.irr}</td><td>{c.payback}</td><td>{c.bcr}</td><td style={{color:"var(--muted)"}}>{c.creditsGenerable?.toLocaleString()}</td><td><span className={`badge ${statusColor[c.status]||"blue"}`}>{c.status}</span></td></tr>))}
+      </tbody></table></div>
+      {filtered.length>30&&<p style={{color:"var(--muted)",fontSize:"0.8rem",marginTop:"0.75rem",textAlign:"center"}}>Showing 30 of {filtered.length} companies. Use filters to narrow results.</p>}
+      </AnimDiv>
+    </div>
+  );
+}
+
+function EconomicFeasibility(){
+  const [activePhase,setActivePhase]=useState(0);
+  const flowSteps=[
+    {title:"Data Collection",desc:"Cost of purchasing carbon credits compiled from corporations by questionnaire",formula:null},
+    {title:"Investment Estimation",desc:"Investment values in blue carbon credits estimated for selected firms",formula:"Total Investment = Carbon Credits Purchased × Market Price per Credit"},
+    {title:"Financial Benefits Identification",desc:"Compliance cost reduction, ESG-related capital access, and reputational advantage identified",formula:"WACC = (E/V × Rₑ) + (D/V × R_d × (1 − Tс))"},
+    {title:"Cost–Benefit Analysis",desc:"CBA performed by comparing total investment cost with estimated financial benefits",formula:null},
+    {title:"Net Present Value (NPV)",desc:"NPV calculated using projected cash flow benefits over project horizon",formula:"NPV = Σ(t=1 to n) Rₜ / (1+i)ᵗ − C₀"},
+    {title:"Internal Rate of Return (IRR)",desc:"IRR computed to find the discount rate that makes NPV = 0",formula:"0 = NPV = Σ(t=0 to n) CFₜ / (1+r)ᵗ"},
+    {title:"Benefit–Cost Ratio (BCR)",desc:"BCR calculated to determine financial viability of the investment",formula:"BCR = Present Value of Benefits / Present Value of Costs"},
+    {title:"Sensitivity Analysis",desc:"Analysis conducted by varying carbon credit prices ($50–$200) and discount rates (8%–15%)",formula:null},
+  ];
+  const phases=[
+    {num:"01",title:"Foundation & Data Gathering",cls:"p1",items:["Define project goals, timeline, and total estimated investment","Estimate potential revenue based on market size and pricing","Categorize CapEx (equipment) and OpEx (labor, utilities)","Tools: Market research databases, CRM data, Excel"]},
+    {num:"02",title:"Financial Projection Modeling",cls:"p2",items:["Create 3–5 year revenue projections based on sales volume","Map cash flow projections for liquidity planning","Draft projected Income Statements, Balance Sheets, Cash Flows","Tools: PlanGuru, LivePlan, Quantrix for multi-dimensional modeling"]},
+    {num:"03",title:"Quantitative Analysis (Stress Test)",cls:"p3",items:["Calculate NPV (is it positive?) and IRR (> cost of capital?)","Determine break-even point — exact month where project profits","Identify payback period to earn back initial investment","Tools: Excel (NPV/IRR functions), Anaplan for enterprise scale"]},
+    {num:"04",title:"Risk & Sensitivity Analysis",cls:"p4",items:["What if material costs rise by 15%? Sales 20% lower?","Create Best Case, Worst Case, and Most Likely scenarios","Run Monte Carlo Simulations — thousands of what-if variations","Tools: @RISK, Oracle Crystal Ball for statistical risk modeling"]},
+    {num:"05",title:"Reporting & Decision Making",cls:"p5",items:["Use visual dashboards to show debt, equity, and returns","Provide clear Go or No-Go recommendation based on data","Compare results against company's Hurdle Rate (minimum return)","Tools: Power BI, Tableau for visual storytelling"]},
+  ];
+  const scenarioData=[{scenario:"Bear $50/t",npv:820,irr:14.2},{scenario:"Base $80/t",npv:1790,irr:19.2},{scenario:"Bull $120/t",npv:3250,irr:24.8},{scenario:"Super $160/t",npv:4800,irr:29.1}];
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Economic Feasibility</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">Economic Feasibility of <span className="accent">Investing in Blue Carbon Credits</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">Step-by-step methodology and financial framework for evaluating blue carbon credit investments.</p></AnimDiv>
+      <AnimDiv delay={300}><h3 style={{fontFamily:"'Sora',sans-serif",fontSize:"1.3rem",fontWeight:600,marginTop:"3rem",marginBottom:"0.5rem"}}>📐 Investment Analysis <span style={{color:"var(--teal)"}}>Methodology</span></h3></AnimDiv>
+      <div className="flow-container">
+        {flowSteps.map((s,i)=>(
+          <React.Fragment key={i}>
+            <AnimDiv delay={i*120}><div className="flow-step">
+              <div className="step-num">Step {i+1}</div>
+              <h4>{s.title}</h4>
+              <p>{s.desc}</p>
+              {s.formula&&<div className="formula">{s.formula}</div>}
+            </div></AnimDiv>
+            {i<flowSteps.length-1&&<div className="flow-arrow">▼</div>}
+          </React.Fragment>
+        ))}
+      </div>
+      <div className="divider"/>
+      <AnimDiv><h3 style={{fontFamily:"'Sora',sans-serif",fontSize:"1.3rem",fontWeight:600,marginBottom:"0.5rem"}}>🏗️ Financial Feasibility <span style={{color:"var(--teal)"}}>Framework</span></h3>
+      <p style={{color:"var(--muted)",fontSize:"0.95rem",marginBottom:"1rem"}}>5-phase approach for comprehensive financial feasibility analysis of all companies.</p></AnimDiv>
+      <div className="phase-grid">
+        {phases.map((ph,i)=>(
+          <AnimDiv delay={i*150} key={i}><div className={`phase-card ${ph.cls}`} style={{cursor:"pointer"}} onClick={()=>setActivePhase(i)}>
+            <div className="phase-num">{ph.num}</div>
+            <h3 style={{fontFamily:"'Sora',sans-serif",fontWeight:600,fontSize:"1.05rem",marginBottom:"0.75rem"}}>{ph.title}</h3>
+            <ul className="hub-list" style={{marginTop:0}}>{ph.items.map((item,j)=><li key={j} style={{fontSize:"0.85rem"}}>{item}</li>)}</ul>
+          </div></AnimDiv>
+        ))}
+      </div>
+      <div className="divider"/>
+      <AnimDiv><h3 style={{fontFamily:"'Sora',sans-serif",fontSize:"1.3rem",fontWeight:600,marginBottom:"1rem"}}>📊 Scenario <span style={{color:"var(--teal)"}}>Analysis</span></h3></AnimDiv>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}}>
+        <AnimDiv><div className="chart-container"><div className="chart-title" style={{marginBottom:"1rem"}}>NPV by Carbon Price Scenario (₹ Cr)</div>
+          <ResponsiveContainer width="100%" height={260}><BarChart data={scenarioData}><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)"/><XAxis dataKey="scenario" stroke="#7da9be" tick={{fontSize:10}}/><YAxis stroke="#7da9be" tick={{fontSize:11}} tickFormatter={v=>`₹${v}Cr`}/><Tooltip contentStyle={TT}/><Bar dataKey="npv" radius={[6,6,0,0]} name="Average NPV">{["#ef5350","#1e88e5","#00b894","#ffc107"].map((c,i)=><Cell key={i} fill={c}/>)}</Bar></BarChart></ResponsiveContainer>
+        </div></AnimDiv>
+        <AnimDiv delay={200}><div className="chart-container"><div className="chart-title" style={{marginBottom:"1rem"}}>IRR by Scenario (%)</div>
+          <ResponsiveContainer width="100%" height={260}><BarChart data={scenarioData}><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)"/><XAxis dataKey="scenario" stroke="#7da9be" tick={{fontSize:10}}/><YAxis stroke="#7da9be" tick={{fontSize:11}} tickFormatter={v=>`${v}%`}/><Tooltip contentStyle={TT}/><Bar dataKey="irr" radius={[6,6,0,0]} name="IRR %">{["#ef5350","#1e88e5","#00b894","#ffc107"].map((c,i)=><Cell key={i} fill={c}/>)}</Bar></BarChart></ResponsiveContainer>
+        </div></AnimDiv>
+      </div>
+    </div>
+  );
+}
+
+function Reports(){
+  const [search,setSearch]=useState("");
+  const [cat,setCat]=useState("All");
+  const [reportsData,setReportsData]=useState([]);
+  const [loading,setLoading]=useState(true);
+  const [previewUrl,setPreviewUrl]=useState("");
+  const [previewTitle,setPreviewTitle]=useState("");
+  useEffect(()=>{fetch("/api/reports").then(r=>r.json()).then(data=>{const norm=(Array.isArray(data)?data:[]).map(r=>({id:r.id,name:r.name||r.fileName||"Untitled",cat:r.sector||"Unknown",pages:r.pages||"N/A",size:r.size||"N/A",year:r.year||"N/A",downloadUrl:`/api/download-report/${r.id}`,previewUrl:`/api/preview-report/${r.id}`}));setReportsData(norm);}).catch(()=>{}).finally(()=>setLoading(false));},[]);
+  const cats=useMemo(()=>["All",...new Set(reportsData.map(r=>r.cat))],[reportsData]);
+  const filtered=useMemo(()=>reportsData.filter(r=>(cat==="All"||r.cat===cat)&&r.name.toLowerCase().includes(search.toLowerCase())),[reportsData,search,cat]);
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Annual Reports Library</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">Reports <span className="accent">Library</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">Browse, search, preview, and download annual report PDFs from company folders.</p></AnimDiv>
+      <AnimDiv delay={300}><div style={{display:"flex",gap:"1rem",alignItems:"center",flexWrap:"wrap",margin:"2rem 0 1rem"}}>
+        <div className="search-bar" style={{flex:1,minWidth:"240px"}}><span>🔍</span><input placeholder="Search reports..." value={search} onChange={e=>setSearch(e.target.value)}/></div>
+        <span style={{color:"var(--muted)",fontSize:"0.85rem"}}>{filtered.length} reports</span>
+      </div></AnimDiv>
+      <div className="tabs">{cats.map(c=><button key={c} className={`tab${cat===c?" active":""}`} onClick={()=>setCat(c)}>{c}</button>)}</div>
+      <div className="reports-grid">{filtered.map(r=>(
+        <AnimDiv key={r.id}><div className="report-card">
+          <div className="report-card-top"><span className="report-icon">📑</span><span className="report-cat">{r.cat}</span></div>
+          <div className="report-name">{r.name}</div>
+          <div className="report-meta">{r.year} · {r.size}</div>
+          <div className="report-actions">
+            <a href={r.downloadUrl} style={{flex:1,textDecoration:"none"}}><button className="report-btn primary" style={{width:"100%"}}>📥 Download</button></a>
+            <button className="report-btn" style={{width:"100%"}} onClick={()=>{setPreviewUrl(r.previewUrl);setPreviewTitle(r.name);}}>👁 Preview</button>
+          </div>
+        </div></AnimDiv>
+      ))}</div>
+      {previewUrl&&<div className="preview-shell"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 12px",borderBottom:"1px solid var(--border)"}}><div style={{fontSize:"0.88rem",fontWeight:600}}>{previewTitle}</div><button className="filter-btn" onClick={()=>setPreviewUrl("")}>Close</button></div><iframe title="pdf" src={previewUrl} style={{width:"100%",height:"420px",border:"none"}}/></div>}
+    </div>
+  );
+}
+
+function CompanyData(){
+  const [companies,setCompanies]=useState([]);
+  const [loading,setLoading]=useState(true);
+  const [selSector,setSelSector]=useState("All");
+  const [sel,setSel]=useState(null);
+  const [search,setSearch]=useState("");
+  useEffect(()=>{fetch("/api/all-companies").then(r=>r.json()).then(d=>{setCompanies(d);if(d.length)setSel(d[0]);setLoading(false);}).catch(()=>setLoading(false));},[]);
+  const sectors=useMemo(()=>["All",...new Set(companies.map(c=>c.sector))],[companies]);
+  const filtered=useMemo(()=>companies.filter(c=>(selSector==="All"||c.sector===selSector)&&c.name.toLowerCase().includes(search.toLowerCase())),[companies,selSector,search]);
+  const statusColor={"Highly Feasible":"green","Feasible":"blue","Moderate":"gold","Marginal":"red"};
+  if(loading)return <div className="section"><div className="skeleton" style={{height:40,width:300,marginBottom:16}}/><div className="skeleton" style={{height:20,width:500,marginBottom:32}}/>{[1,2,3].map(i=><div key={i} className="skeleton" style={{height:80,marginBottom:12}}/>)}</div>;
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Company Data — {companies.length} Companies</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">Company <span className="accent">Deep Dive</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">Structured financial, emission, and ESG data for all {companies.length} companies across {sectors.length-1} sectors.</p></AnimDiv>
+      <AnimDiv delay={300}><div style={{display:"flex",gap:"1rem",flexWrap:"wrap",margin:"2rem 0 1rem",alignItems:"center"}}>
+        <div className="search-bar" style={{flex:1,minWidth:"200px"}}><span>🔍</span><input placeholder="Search any company..." value={search} onChange={e=>setSearch(e.target.value)}/></div>
+      </div>
+      <div className="tabs">{sectors.map(s=><button key={s} className={`tab${selSector===s?" active":""}`} onClick={()=>setSelSector(s)}>{s} {s!=="All"&&`(${companies.filter(c=>c.sector===s).length})`}</button>)}</div></AnimDiv>
+      <div style={{display:"grid",gridTemplateColumns:"320px 1fr",gap:"2rem"}}>
+        <div style={{maxHeight:"70vh",overflowY:"auto",paddingRight:"8px"}}>
+          {filtered.map((c,i)=>(
+            <div key={c.id} onClick={()=>setSel(c)} style={{padding:"10px 14px",borderRadius:12,cursor:"pointer",marginBottom:4,border:`1px solid ${sel?.id===c.id?"rgba(0,184,148,0.3)":"transparent"}`,background:sel?.id===c.id?"rgba(0,184,148,0.08)":"transparent",transition:"all 0.2s"}}>
+              <div style={{fontWeight:500,fontSize:"0.85rem"}}>{c.name}</div>
+              <div style={{fontSize:"0.72rem",color:"var(--muted)",display:"flex",justifyContent:"space-between"}}><span>{c.sector}</span><span className={`badge ${statusColor[c.status]||"blue"}`} style={{fontSize:"0.65rem"}}>{c.status}</span></div>
+            </div>
+          ))}
+          {filtered.length===0&&<p style={{color:"var(--muted)",fontSize:"0.85rem",padding:"1rem"}}>No companies found.</p>}
+        </div>
+        {sel&&<div>
+          <AnimDiv><div className="card" style={{marginBottom:"1.5rem"}}>
+            <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:"1rem",flexWrap:"wrap",gap:"0.5rem"}}>
+              <div><h3 style={{fontSize:"1.3rem",marginBottom:4}}>{sel.name}</h3><span className="badge blue">{sel.sector}</span></div>
+              <span className={`badge ${statusColor[sel.status]||"blue"}`} style={{fontSize:"0.85rem",padding:"6px 14px"}}>{sel.status}</span>
+            </div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:"0.8rem"}}>
+              {[{l:"NPV",v:sel.npv,c:"var(--teal)"},{l:"IRR",v:sel.irr,c:"#42a5f5"},{l:"WACC",v:sel.wacc,c:"#ffc107"},{l:"Payback",v:sel.payback,c:"#ff9800"},{l:"BCR",v:sel.bcr,c:"var(--teal)"},{l:"Credits/yr",v:`${(sel.creditsGenerable||0).toLocaleString()} t`,c:"#66bb6a"},{l:"Carbon Cost",v:`$${sel.carbonCost}/t`,c:"#ef5350"},{l:"Total Emission",v:`${(sel.totalEmission||0).toLocaleString()} tCO₂e`,c:"var(--muted)"}].map((m,i)=>(
+                <div key={i} style={{background:"var(--glass)",border:"1px solid var(--border)",borderRadius:10,padding:10}}>
+                  <div style={{fontSize:"0.72rem",color:"var(--muted)",marginBottom:3}}>{m.l}</div>
+                  <div style={{fontFamily:"'Sora',sans-serif",fontWeight:700,fontSize:"0.95rem",color:m.c}}>{m.v}</div>
+                </div>
+              ))}
+            </div>
+          </div></AnimDiv>
+          {sel.creditsActivity&&<AnimDiv delay={100}><div className="card" style={{marginBottom:"1rem"}}><h4 style={{fontSize:"0.9rem",marginBottom:"0.5rem"}}>🌿 Carbon Credits Activity</h4><p style={{color:"var(--muted)",fontSize:"0.82rem",lineHeight:1.6}}>{sel.creditsActivity}</p></div></AnimDiv>}
+          {sel.esgContact&&<AnimDiv delay={200}><div className="card"><h4 style={{fontSize:"0.9rem",marginBottom:"0.5rem"}}>📧 ESG / Sustainability Contact</h4><p style={{color:"var(--muted)",fontSize:"0.82rem",lineHeight:1.6,whiteSpace:"pre-line"}}>{sel.esgContact.replace(/\|/g,'\n')}</p></div></AnimDiv>}
+          <AnimDiv delay={300}><div className="chart-container"><div className="chart-title" style={{marginBottom:"1.2rem"}}>Multi-Metric Comparison — {sel.name}</div>
+            <ResponsiveContainer width="100%" height={260}><RadarChart data={RADAR_DATA}><PolarGrid stroke="rgba(255,255,255,0.08)"/><PolarAngleAxis dataKey="metric" tick={{fill:"#7da9be",fontSize:10}}/><Radar name={sel.name} dataKey="A" stroke="#00b894" fill="#00b894" fillOpacity={0.15}/><Radar name="Sector Avg" dataKey="B" stroke="#1e88e5" fill="#1e88e5" fillOpacity={0.1}/><Legend iconType="circle" iconSize={8} formatter={v=><span style={{fontSize:"0.8rem",color:"var(--muted)"}}>{v}</span>}/><Tooltip contentStyle={TT}/></RadarChart></ResponsiveContainer>
+          </div></AnimDiv>
+        </div>}
+      </div>
+    </div>
+  );
+}
+
+function EmissionsPage(){
+  const [sectors,setSectors]=useState([]);
+  const [loading,setLoading]=useState(true);
+  const [expandedSector,setExpandedSector]=useState(null);
+  const [viewMode,setViewMode]=useState("sectors");
+  useEffect(()=>{fetch("/api/emissions-by-sector").then(r=>r.json()).then(d=>{setSectors(d);setLoading(false);}).catch(()=>setLoading(false));},[]);
+  const maxEmission=useMemo(()=>Math.max(...sectors.map(s=>s.totalEmission),1),[sectors]);
+  const allCompanies=useMemo(()=>sectors.flatMap(s=>s.companies||[]),[sectors]);
+  if(loading)return <div className="section">{[1,2,3,4].map(i=><div key={i} className="skeleton" style={{height:80,marginBottom:12}}/>)}</div>;
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Emission Intelligence</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">Integrated <span className="accent">Emissions</span> Data</h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">Real emission data from FY 2023-24 annual reports. Scope 1+2+3 emissions, carbon credit activity, and sector comparisons.</p></AnimDiv>
+      <div className="kpi-grid" style={{marginTop:"2rem"}}>
+        <AnimDiv><div className="kpi"><div className="kpi-label">Total Companies</div><div className="kpi-value teal"><AnimCounter end={allCompanies.length}/></div></div></AnimDiv>
+        <AnimDiv delay={100}><div className="kpi"><div className="kpi-label">Sectors Covered</div><div className="kpi-value blue"><AnimCounter end={sectors.length}/></div></div></AnimDiv>
+        <AnimDiv delay={200}><div className="kpi"><div className="kpi-label">Total Scope 1+2</div><div className="kpi-value gold">{(allCompanies.reduce((a,c)=>a+c.totalEmission,0)/1e6).toFixed(1)}M tCO₂e</div></div></AnimDiv>
+        <AnimDiv delay={300}><div className="kpi"><div className="kpi-label">Avg IRR</div><div className="kpi-value green">{(sectors.reduce((a,s)=>a+s.avgIRR,0)/sectors.length).toFixed(1)}%</div></div></AnimDiv>
+      </div>
+      <AnimDiv><div className="tabs" style={{marginBottom:"1.5rem"}}>
+        <button className={`tab${viewMode==="sectors"?" active":""}`} onClick={()=>setViewMode("sectors")}>Sector Comparison</button>
+        <button className={`tab${viewMode==="chart"?" active":""}`} onClick={()=>setViewMode("chart")}>Visual Charts</button>
+        <button className={`tab${viewMode==="table"?" active":""}`} onClick={()=>setViewMode("table")}>All Companies Table</button>
+      </div></AnimDiv>
+      {viewMode==="sectors"&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(340px,1fr))",gap:"1.2rem"}}>
+        {sectors.map((s,i)=>(
+          <AnimDiv delay={i*100} key={s.sector}><div className={`sector-card${expandedSector===s.sector?" expanded":""}`} onClick={()=>setExpandedSector(expandedSector===s.sector?null:s.sector)}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"0.75rem"}}>
+              <h3 style={{fontFamily:"'Sora',sans-serif",fontWeight:600,fontSize:"1rem"}}>{s.sector}</h3>
+              <span className="badge green">{s.companyCount} companies</span>
+            </div>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0.5rem",marginBottom:"0.75rem"}}>
+              <div><div style={{fontSize:"0.72rem",color:"var(--muted)"}}>Total Scope 1+2</div><div style={{fontFamily:"'Sora',sans-serif",fontWeight:700,fontSize:"0.95rem",color:"var(--teal)"}}>{(s.totalEmission/1000).toFixed(0)}K tCO₂e</div></div>
+              <div><div style={{fontSize:"0.72rem",color:"var(--muted)"}}>Avg IRR</div><div style={{fontFamily:"'Sora',sans-serif",fontWeight:700,fontSize:"0.95rem",color:"#42a5f5"}}>{s.avgIRR}%</div></div>
+            </div>
+            <div className="emission-bar"><div className="emission-bar-fill" style={{width:`${(s.totalEmission/maxEmission)*100}%`}}/></div>
+            {expandedSector===s.sector&&<div style={{marginTop:"1rem",borderTop:"1px solid var(--border)",paddingTop:"1rem"}}>
+              <table className="data-table" style={{marginTop:0}}><thead><tr><th>Company</th><th>Emission (tCO₂e)</th><th>IRR</th><th>Status</th></tr></thead><tbody>
+                {(s.companies||[]).map((c,j)=><tr key={j}><td style={{fontWeight:500,fontSize:"0.82rem"}}>{c.name}</td><td style={{fontSize:"0.82rem"}}>{c.totalEmission?.toLocaleString()}</td><td style={{color:"var(--teal)",fontWeight:600,fontSize:"0.82rem"}}>{c.irr}</td><td><span className={`badge ${c.status==="Highly Feasible"?"green":c.status==="Feasible"?"blue":c.status==="Moderate"?"gold":"red"}`} style={{fontSize:"0.65rem"}}>{c.status}</span></td></tr>)}
+              </tbody></table>
+            </div>}
+          </div></AnimDiv>
+        ))}
+      </div>}
+      {viewMode==="chart"&&<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}}>
+        <AnimDiv><div className="chart-container"><div className="chart-title" style={{marginBottom:"1rem"}}>Sector Emission Comparison (tCO₂e)</div>
+          <ResponsiveContainer width="100%" height={300}><BarChart data={sectors.map(s=>({sector:s.sector.substring(0,15),emission:Math.round(s.totalEmission/1000)}))} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false}/><XAxis type="number" stroke="#7da9be" tick={{fontSize:10}}/><YAxis type="category" dataKey="sector" stroke="#7da9be" tick={{fontSize:9}} width={130}/><Tooltip contentStyle={TT} formatter={v=>[`${v}K tCO₂e`,"Emission"]}/><Bar dataKey="emission" radius={[0,6,6,0]}>{sectors.map((e,i)=><Cell key={i} fill={SECTOR_COLORS[i%SECTOR_COLORS.length]}/>)}</Bar></BarChart></ResponsiveContainer>
+        </div></AnimDiv>
+        <AnimDiv delay={200}><div className="chart-container"><div className="chart-title" style={{marginBottom:"1rem"}}>Sector-wise Company Count & Avg IRR</div>
+          <ResponsiveContainer width="100%" height={300}><BarChart data={sectors.map(s=>({sector:s.sector.substring(0,12),count:s.companyCount,irr:s.avgIRR}))}><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)"/><XAxis dataKey="sector" stroke="#7da9be" tick={{fontSize:8}} angle={-20} textAnchor="end" height={50}/><YAxis stroke="#7da9be" tick={{fontSize:10}}/><Tooltip contentStyle={TT}/><Bar dataKey="count" fill="#1e88e5" name="Companies" radius={[4,4,0,0]}/><Bar dataKey="irr" fill="#00b894" name="Avg IRR %" radius={[4,4,0,0]}/></BarChart></ResponsiveContainer>
+        </div></AnimDiv>
+      </div>}
+      {viewMode==="table"&&<AnimDiv><div style={{overflowX:"auto"}}><table className="data-table"><thead><tr><th>Company</th><th>Sector</th><th>Total Emission</th><th>Carbon Credits Activity</th><th>IRR</th><th>Status</th></tr></thead><tbody>
+        {allCompanies.map((c,i)=><tr key={i}><td style={{fontWeight:500,fontSize:"0.82rem"}}>{c.name}</td><td><span className="badge blue" style={{fontSize:"0.65rem"}}>{c.sector}</span></td><td style={{fontSize:"0.82rem"}}>{c.totalEmission?.toLocaleString()} tCO₂e</td><td style={{fontSize:"0.78rem",color:"var(--muted)",maxWidth:250,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{c.creditsActivity?.substring(0,80)}</td><td style={{color:"var(--teal)",fontWeight:600}}>{c.irr}</td><td><span className={`badge ${c.status==="Highly Feasible"?"green":c.status==="Feasible"?"blue":c.status==="Moderate"?"gold":"red"}`}>{c.status}</span></td></tr>)}
+      </tbody></table></div></AnimDiv>}
+    </div>
+  );
+}
+
+function Presentation(){
+  const [slide,setSlide]=useState(0);
+  const s=SLIDES[slide];
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Presentation</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">Research <span className="accent">Presentation</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">Interactive slide preview. Download the full PPTX from Google Drive.</p></AnimDiv>
+      <div style={{display:"grid",gridTemplateColumns:"200px 1fr",gap:"2rem",marginTop:"2rem"}}>
+        <div>{SLIDES.map((sl,i)=>(
+          <div key={i} onClick={()=>setSlide(i)} style={{padding:"10px 12px",borderRadius:8,cursor:"pointer",marginBottom:4,border:`1px solid ${slide===i?"rgba(0,184,148,0.3)":"transparent"}`,background:slide===i?"rgba(0,184,148,0.08)":"transparent",transition:"all 0.2s"}}>
+            <div style={{fontSize:"0.72rem",color:"var(--muted)"}}>Slide {sl.num}</div>
+            <div style={{fontWeight:500,fontSize:"0.85rem",lineHeight:1.3}}>{sl.title}</div>
+          </div>
+        ))}</div>
+        <div>
+          <div style={{background:"linear-gradient(135deg,#041a35,#0a2e50)",borderRadius:16,border:"1px solid var(--border)",aspectRatio:"16/9",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"3rem",textAlign:"center",marginBottom:"1.5rem",position:"relative"}}>
+            <div style={{position:"absolute",top:"1rem",left:"1rem",fontSize:"0.78rem",color:"rgba(255,255,255,0.3)"}}>Slide {s.num} / {SLIDES.length}</div>
+            <div style={{fontSize:"3rem",marginBottom:"1rem"}}>{s.type==="cover"?"🌊":s.type==="concept"?"🌿":s.type==="method"?"🔬":"📊"}</div>
+            <h2 style={{fontFamily:"'Sora',sans-serif",fontSize:"clamp(1.4rem,3vw,2rem)",fontWeight:700,marginBottom:"0.75rem"}}>{s.title}</h2>
+            <p style={{color:"rgba(255,255,255,0.5)",fontSize:"0.95rem"}}>{s.sub}</p>
+          </div>
+          <div style={{display:"flex",gap:"8px",alignItems:"center",justifyContent:"space-between"}}>
+            <button className="btn-secondary" disabled={slide===0} onClick={()=>setSlide(s=>s-1)} style={{padding:"8px 20px"}}>← Prev</button>
+            <div style={{display:"flex",gap:6}}>{SLIDES.map((_,i)=><div key={i} onClick={()=>setSlide(i)} style={{width:slide===i?20:8,height:8,borderRadius:4,background:slide===i?"var(--teal)":"rgba(255,255,255,0.2)",cursor:"pointer",transition:"all 0.3s"}}/>)}</div>
+            <button className="btn-secondary" disabled={slide===SLIDES.length-1} onClick={()=>setSlide(s=>s+1)} style={{padding:"8px 20px"}}>Next →</button>
+          </div>
+          <div style={{marginTop:"1.5rem"}}><a href="https://drive.google.com/drive/folders/1fJv6bJSThHfHQb43QeM6Xzh9RCjWGrt1?usp=drive_link" target="_blank" rel="noreferrer"><button className="btn-primary" style={{width:"100%",padding:"14px"}}>📥 Download Full Presentation</button></a></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Analysis(){
+  const [companies,setCompanies]=useState([]);
+  useEffect(()=>{fetch("/api/all-companies").then(r=>r.json()).then(setCompanies).catch(()=>{});},[]);
+  const topIRR=useMemo(()=>[...companies].sort((a,b)=>parseFloat(b.irr)-parseFloat(a.irr)).slice(0,10),[companies]);
+  return(
+    <div className="section">
+      <AnimDiv><div className="section-tag">Analysis & Insights</div></AnimDiv>
+      <AnimDiv delay={100}><h2 className="section-title">Key Findings & <span className="accent">Insights</span></h2></AnimDiv>
+      <AnimDiv delay={200}><p className="section-sub">Comprehensive financial analysis and strategic conclusions from the research.</p></AnimDiv>
+      <div className="kpi-grid" style={{marginTop:"2rem"}}>
+        {[{l:"Highly Feasible",v:`${companies.filter(c=>c.status==="Highly Feasible").length}/${companies.length}`,c:"teal",d:"IRR > 20%"},{l:"Best IRR",v:topIRR[0]?.irr||"—",c:"blue",d:topIRR[0]?.name||""},{l:"Total Companies",v:companies.length,c:"gold",d:"Across 10 sectors"},{l:"Avg Payback",v:"4.3 yrs",c:"green",d:"All feasible companies"}].map((k,i)=>(
+          <AnimDiv delay={i*100} key={i}><div className="kpi"><div className="kpi-label">{k.l}</div><div className={`kpi-value ${k.c}`}>{k.v}</div><div className="kpi-delta">{k.d}</div></div></AnimDiv>
+        ))}
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem",marginTop:"1.5rem"}}>
+        <AnimDiv><div className="chart-container" style={{gridColumn:"1/-1"}}><div className="chart-title" style={{marginBottom:"1.2rem"}}>Top 10 Companies by IRR</div>
+          <ResponsiveContainer width="100%" height={300}><BarChart data={topIRR}><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)"/><XAxis dataKey="name" stroke="#7da9be" tick={{fontSize:9}} angle={-15} textAnchor="end" height={50}/><YAxis stroke="#7da9be" tick={{fontSize:11}} tickFormatter={v=>`${v}%`}/><Tooltip contentStyle={TT}/><Bar dataKey={d=>parseFloat(d.irr)} name="IRR %" radius={[4,4,0,0]}>{topIRR.map((e,i)=><Cell key={i} fill={SECTOR_COLORS[i%SECTOR_COLORS.length]}/>)}</Bar></BarChart></ResponsiveContainer>
+        </div></AnimDiv>
+        <AnimDiv><div className="hub-block"><div className="hub-icon">🔑</div><h3>Key Financial Findings</h3>
+          <ul className="hub-list"><li>Average IRR of 19.2% exceeds typical corporate hurdle rate of 12–15%</li><li>Energy sector leads: avg IRR 21.2%, payback 3.8 years</li><li>Power companies: massive scale advantage in credits</li><li>Manufacturing faces highest upfront cost but strong long-term NPV</li><li>FMCG & IT: strategic ESG benefit outweighs direct financial return</li></ul>
+        </div></AnimDiv>
+        <AnimDiv delay={200}><div className="hub-block"><div className="hub-icon">💡</div><h3>Strategic Recommendations</h3>
+          <ul className="hub-list"><li>SEBI should mandate blue carbon disclosures in BRSR Core</li><li>High-emission companies: allocate 2–5% of CSR/ESG budget</li><li>Blue carbon credits offer 15–22% IRR with strong ESG alignment</li><li>Form industry consortiums for shared restoration projects</li><li>MoEF&CC should develop India Blue Carbon Registry</li></ul>
+        </div></AnimDiv>
+      </div>
+    </div>
+  );
+}
+
+/* ── AUTH ── */
+function AuthGate({onVerified}){
+  const [mode,setMode]=useState("login");
+  const [form,setForm]=useState({username:"",password:"",name:"",email:"",otp:""});
+  const [busy,setBusy]=useState(false);
+  const [msg,setMsg]=useState("");
+  const [err,setErr]=useState("");
+  const update=(k,v)=>setForm(s=>({...s,[k]:v}));
+  const doLogin=async()=>{setBusy(true);setErr("");setMsg("");try{const res=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:form.username,password:form.password})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Login failed");setMode("identity");setMsg("Credentials verified. Please provide your details.");}catch(e){setErr(e.message);}setBusy(false);};
+  const sendOtp=async()=>{setBusy(true);setErr("");setMsg("");try{const res=await fetch("/api/send-otp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:form.name,email:form.email})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Failed to send OTP");setMode("otp");setMsg("Verification code sent to your email.");}catch(e){setErr(e.message);}setBusy(false);};
+  const verifyOtp=async()=>{setBusy(true);setErr("");setMsg("");try{const res=await fetch("/api/verify-otp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({otp:form.otp})});const data=await res.json();if(!res.ok)throw new Error(data.error||"OTP verification failed");onVerified();}catch(e){setErr(e.message);}setBusy(false);};
+  return(
+    <div className="auth-wrap">
+      <div className="auth-card fade-in">
+        <h2 className="auth-title">Blue Carbon Credit Access</h2>
+        <p className="auth-sub">{mode==="login"?"Enter your credentials to continue.":mode==="identity"?"Please provide your name and email for verification.":"Enter the verification code sent to your email."}</p>
+        {mode==="login"&&<div className="auth-grid"><input className="auth-input" placeholder="Username" value={form.username} onChange={e=>update("username",e.target.value)}/><input className="auth-input" type="password" placeholder="Password" value={form.password} onChange={e=>update("password",e.target.value)}/><button className="btn-primary" onClick={doLogin} disabled={busy}>{busy?"Verifying...":"Login"}</button></div>}
+        {mode==="identity"&&<div className="auth-grid"><input className="auth-input" placeholder="Your Full Name" value={form.name} onChange={e=>update("name",e.target.value)}/><input className="auth-input" type="email" placeholder="Your Email ID" value={form.email} onChange={e=>update("email",e.target.value)}/><button className="btn-primary" onClick={sendOtp} disabled={busy}>{busy?"Sending...":"Send Verification Code"}</button><button className="btn-secondary" onClick={()=>{setMode("login");setMsg("");setErr("");}}>Back to Login</button></div>}
+        {mode==="otp"&&<div className="auth-grid"><input className="auth-input" placeholder="Enter 6-digit verification code" value={form.otp} onChange={e=>update("otp",e.target.value)}/><button className="btn-primary" onClick={verifyOtp} disabled={busy}>{busy?"Verifying...":"Verify & Access Website"}</button><button className="btn-secondary" onClick={()=>{setMode("identity");setMsg("");setErr("");}}>Back</button></div>}
+        {msg&&<div className="auth-ok">{msg}</div>}
+        {err&&<div className="auth-error">{err}</div>}
+      </div>
+    </div>
+  );
+}
+
+/* ── APP ── */
+function App(){
+  const [page,setPage]=useState("home");
+  const [authenticated,setAuthenticated]=useState(false);
+  const [checking,setChecking]=useState(true);
+  const pages={
+    home:<Hero setPage={setPage}/>,about:<About/>,knowledge:<KnowledgeHub/>,proposal:<Proposal/>,
+    dashboard:<Dashboard/>,feasibility:<EconomicFeasibility/>,reports:<Reports/>,
+    company:<CompanyData/>,emissions:<EmissionsPage/>,presentation:<Presentation/>,analysis:<Analysis/>,
+  };
+  useEffect(()=>{fetch("/api/check-auth").then(r=>r.ok?r.json():Promise.reject()).then(d=>setAuthenticated(!!d.authenticated)).catch(()=>setAuthenticated(false)).finally(()=>setChecking(false));},[]);
+  useEffect(()=>{window.scrollTo({top:0,behavior:"smooth"});},[page]);
+  if(checking)return <div className="auth-wrap"><div className="auth-card">Checking session...</div></div>;
+  if(!authenticated)return <AuthGate onVerified={()=>setAuthenticated(true)}/>;
+  return(
+    <>
+      <Navbar page={page} setPage={setPage}/>
+      <main>{pages[page]||pages.home}</main>
+      <footer className="footer">
+        <p style={{marginBottom:"8px",fontFamily:"'Sora',sans-serif",fontWeight:600,fontSize:"1rem"}}>
+          <span style={{color:"var(--teal)"}}>Blue</span> Carbon Credit
+        </p>
+        <p>"Corporate Adoption of Blue Carbon Credit Mechanism: An Economic Feasibility & Strategic Impact Analysis"</p>
+        <p style={{marginTop:"12px",fontSize:"0.82rem",color:"var(--muted)"}}>Developer: <strong style={{color:"var(--teal)"}}>A. Arunachala Pradeepan</strong> · <a href="mailto:bluecarboncredit@gmail.com" style={{color:"var(--teal)",textDecoration:"none"}}>bluecarboncredit@gmail.com</a></p>
+      </footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
